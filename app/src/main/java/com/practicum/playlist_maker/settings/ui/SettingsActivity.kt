@@ -1,12 +1,8 @@
 package com.practicum.playlist_maker.settings.ui
 
 import android.annotation.SuppressLint
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
@@ -15,17 +11,10 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.textview.MaterialTextView
 import com.practicum.playlist_maker.R
-import com.practicum.playlist_maker.creator.App
-import com.practicum.playlist_maker.creator.Creator
-
+import org.koin.androidx.viewmodel.ext.android.viewModel
 class SettingsActivity : AppCompatActivity() {
 
-    private val viewModel: SettingsViewModel by viewModels {
-        SettingsViewModelFactory(
-            Creator.provideSharingInteractor(applicationContext),
-            Creator.provideSettingsInteractor(applicationContext)
-        )
-    }
+    private val viewModel by viewModel<SettingsViewModel>()
 
     @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {

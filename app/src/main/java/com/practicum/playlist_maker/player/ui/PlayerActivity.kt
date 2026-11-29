@@ -6,7 +6,6 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -14,8 +13,8 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.request.RequestOptions
 import com.practicum.playlist_maker.R
-import com.practicum.playlist_maker.creator.Creator
 import com.practicum.playlist_maker.search.ui.TrackParcelable
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class PlayerActivity : AppCompatActivity() {
 
@@ -23,9 +22,7 @@ class PlayerActivity : AppCompatActivity() {
         const val TRACK_KEY = "TRACK"
     }
 
-    private val viewModel: PlayerViewModel by viewModels {
-        PlayerViewModelFactory(Creator.providePlayerInteractor(this))
-    }
+    private val viewModel by viewModel<PlayerViewModel>()
 
     private lateinit var backButton: ImageButton
     private lateinit var trackCover: ImageView

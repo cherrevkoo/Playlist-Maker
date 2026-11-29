@@ -1,6 +1,7 @@
 package com.practicum.playlist_maker.search.ui
 
 import android.annotation.SuppressLint
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -19,13 +20,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doOnTextChanged
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.practicum.playlist_maker.R
-import com.practicum.playlist_maker.creator.Creator
 import com.practicum.playlist_maker.player.ui.PlayerActivity
 
 class SearchActivity : AppCompatActivity() {
@@ -43,7 +42,7 @@ class SearchActivity : AppCompatActivity() {
     private lateinit var historyClearButton: MaterialButton
     private lateinit var historyRecyclerView: RecyclerView
     private lateinit var progressBar: ProgressBar
-    private lateinit var viewModel: SearchViewModel
+    private val viewModel by viewModel<SearchViewModel>()
     private var isClickAllowed = true
     private val clickHandler = Handler(Looper.getMainLooper())
 
@@ -102,14 +101,6 @@ class SearchActivity : AppCompatActivity() {
         historyRecyclerView.layoutManager = LinearLayoutManager(this)
         historyAdapter = TrackAdapter(mutableListOf())
         historyRecyclerView.adapter = historyAdapter
-
-        viewModel = ViewModelProvider(
-            this,
-            SearchViewModelFactory(
-                Creator.provideTracksInteractor(),
-                Creator.provideSearchHistoryInteractor(this)
-            )
-        )[SearchViewModel::class.java]
 
         viewModel.observeState().observe(this) { state ->
             when (state) {
@@ -202,7 +193,7 @@ class SearchActivity : AppCompatActivity() {
                 viewModel.addTrack(track)
 
                 val intent = Intent(this, PlayerActivity::class.java)
-                intent.putExtra("TRACK", track.toParcelable())
+                intent.putExtra(PlayerActivity.TRACK_KEY, track.toParcelable())
                 Log.d("TrackIntent", "album=${track.collectionName}, year=${track.releaseDate}, genre=${track.primaryGenreName}, country=${track.country}")
                 startActivity(intent)
             }
@@ -211,7 +202,7 @@ class SearchActivity : AppCompatActivity() {
         historyAdapter.setOnItemClickListener { track ->
             if (clickDebounce()) {
                 val intent = Intent(this, PlayerActivity::class.java)
-                intent.putExtra("TRACK", track.toParcelable())
+                intent.putExtra(PlayerActivity.TRACK_KEY, track.toParcelable())
                 startActivity(intent)
             }
         }
